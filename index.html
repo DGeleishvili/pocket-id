@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>ჩემი პირადობა</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="setup" hidden>
+    <h1>ჩემი პირადობა</h1>
+    <p>ფოტოები მარტო ამ ტელეფონში ინახება, დაშიფრული. არსად იგზავნება.</p>
+    <p id="installHint" class="note" hidden>ჯერ ეს გვერდი მთავარ ეკრანზე დაამატე და იქიდან გახსენი, მერე ატვირთე. აქ ატვირთული იქ არ გადავა.</p>
+    <form id="setupForm" autocomplete="off">
+      <label class="pick" for="front"><span>წინა მხარე</span><img id="frontPrev" alt="" hidden></label>
+      <input id="front" type="file" accept="image/*">
+      <label class="pick" for="back"><span>უკანა მხარე (თუ გინდა)</span><img id="backPrev" alt="" hidden></label>
+      <input id="back" type="file" accept="image/*">
+      <label for="qr">QR-ის ლინკი (თუ გინდა)</label>
+      <input id="qr" type="url" inputmode="url" placeholder="https://" autocapitalize="off" spellcheck="false">
+      <label for="pin1">კოდი, მინიმუმ 6 სიმბოლო</label>
+      <input id="pin1" type="password" minlength="6" autocomplete="new-password">
+      <label for="pin2">კოდი კიდევ ერთხელ</label>
+      <input id="pin2" type="password" minlength="6" autocomplete="new-password">
+      <p class="err" id="setupErr" role="alert"></p>
+      <button class="main" id="saveBtn">შენახვა</button>
+    </form>
+  </section>
+
+  <section id="lock" hidden>
+    <h1>ჩემი პირადობა</h1>
+    <form id="lockForm" autocomplete="off">
+      <label for="pin">კოდი</label>
+      <input id="pin" type="password" autocomplete="off">
+      <p class="err" id="lockErr" role="alert"></p>
+      <button class="main" id="openBtn">გახსნა</button>
+    </form>
+    <button class="quiet" id="wipeBtn">წაშლა და თავიდან დაწყება</button>
+  </section>
+
+  <section id="card" hidden>
+    <div class="top"><span id="side">წინა მხარე</span><button class="quiet" id="lockBtn">დაკეტვა</button></div>
+    <button id="flip" aria-label="გადაბრუნება"><img id="doc" alt="პირადობის ფოტო"></button>
+    <p class="note" id="flipHint">დააჭირე ფოტოს და გადაბრუნდება</p>
+    <div class="links">
+      <a class="main" id="rs" href="https://eservices.rs.ge/" target="_blank" rel="noopener noreferrer">სახის შემოწმება<small>eservices.rs.ge</small></a>
+      <a class="main alt" id="qrLink" target="_blank" rel="noopener noreferrer" hidden>დოკუმენტის შემოწმება<small id="qrHost"></small></a>
+    </div>
+    <p class="note">ეს ჩემი ატვირთული ფოტოა. ნამდვილობა მოწმდება სახელმწიფო საიტზე, ზემოთ ღილაკით.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
